@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sweet Girl 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(160deg,#a9dcff,#d9f2ff,#f4fbff);
+    font-family: 'Quicksand', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 35px 15px;
+    position: relative;
+}
+
+/* DREAMY BACKGROUND */
+
+.cloud {
+    position: fixed;
+    font-size: 65px;
+    opacity: .55;
+    animation: cloudMove 18s linear infinite;
+    pointer-events: none;
+}
+
+.cloud.one { top: 8%; left: -100px; }
+.cloud.two { top: 75%; left: -150px; animation-delay: 8s; }
+.cloud.three { top: 40%; left: -120px; animation-delay: 4s; }
+
+@keyframes cloudMove {
+    to { transform: translateX(120vw); }
+}
+
+.float {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp linear infinite;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.sparkle {
+    position: fixed;
+    color: white;
+    animation: twinkle 2s infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.3); }
+}
+
+/* MAIN CARD */
+
+.main {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 440px;
+    padding: 30px 20px;
+    text-align: center;
+    background: rgba(255,255,255,.65);
+    border: 3px solid white;
+    border-radius: 35px;
+    box-shadow: 0 15px 45px #70b9e655;
+    backdrop-filter: blur(12px);
+}
+
+.top-decoration {
+    color: #65b5e8;
+    letter-spacing: 7px;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    color: #4ba8df;
+    font-size: 27px;
+    text-shadow: 2px 3px 0 white;
+    line-height: 1.5;
+}
+
+.subtitle {
+    color: #77aaca;
+    font-size: 13px;
+    margin-top: 8px;
+    margin-bottom: 35px;
+}
+
+.sticker {
+    display: inline-block;
+    background: white;
+    padding: 7px 13px;
+    border-radius: 20px;
+    color: #65acd8;
+    font-size: 12px;
+    box-shadow: 0 4px 10px #8ccbea55;
+    margin-bottom: 12px;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+    height: 260px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.envelope {
+    width: 290px;
+    height: 185px;
+    position: relative;
+    background: #78bff0;
+    border-radius: 10px;
+    box-shadow: 0 14px 30px #539bc877;
+    transition: transform .5s;
+}
+
+.envelope:hover {
+    transform: translateY(-8px) rotate(-2deg);
+}
+
+.back {
+    position: absolute;
+    inset: 0;
+    background: #8acafa;
+    border-radius: 10px;
+}
+
+.paper {
+    position: absolute;
+    width: 270px;
+    height: 190px;
+    left: 10px;
+    bottom: 5px;
+    background: #fff;
+    border-radius: 14px;
+    z-index: 2;
+    overflow-y: auto;
+    transition: transform 1.3s cubic-bezier(.2,.8,.2,1),
+                height 1s ease;
+    box-shadow: 0 4px 15px #5d9fc544;
+}
+
+.paper-content {
+    padding: 24px 20px;
+    opacity: 0;
+    transition: opacity .8s;
+    transition-delay: .7s;
+    color: #6289a5;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.paper-content h2 {
+    font-family: 'Pacifico', cursive;
+    color: #4ca8dd;
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.paper-content p {
+    margin-bottom: 12px;
+}
+
+.front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg,#a5dfff,#68b8ed);
+    clip-path: polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+    z-index: 4;
+    border-radius: 10px;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 105px;
+    background: #c0e8ff;
+    clip-path: polygon(0 0,100% 0,50% 100%);
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 5;
+}
+
+.seal {
+    position: absolute;
+    top: 76px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #e8f7ff;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    border: 3px solid white;
+    font-size: 23px;
+    z-index: 6;
+    box-shadow: 0 4px 10px #498fc577;
+    transition: opacity .3s;
+}
+
+.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.open .paper {
+    height: 460px;
+    transform: translateY(-220px);
+    z-index: 7;
+}
+
+.open .paper-content {
+    opacity: 1;
+}
+
+.open .seal {
+    opacity: 0;
+}
+
+.open .envelope {
+    transform: translateY(145px);
+}
+
+.signature {
+    text-align: right;
+    font-family: 'Caveat', cursive;
+    font-size: 23px;
+    color: #429ed8;
+    margin-top: 20px;
+}
+
+/* BUTTON */
+
+.open-btn {
+    border: 2px solid white;
+    background: linear-gradient(135deg,#77c5f4,#4da8e2);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px #65b3e477;
+    transition: .3s;
+}
+
+.open-btn:hover {
+    transform: scale(1.1);
+    background: #459fda;
+}
+
+.bottom-text {
+    margin-top: 20px;
+    color: #78aaca;
+    font-size: 12px;
+}
+
+.love-message {
+    display: none;
+    font-family: 'Pacifico', cursive;
+    color: #4ba8df;
+    font-size: 21px;
+    margin-top: 22px;
+    animation: pop .7s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(0); }
+    80% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+@media(max-width:380px) {
+    .envelope { width: 260px; }
+    .paper { width: 240px; }
+    h1 { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="cloud one">☁️</div>
+<div class="cloud two">☁️</div>
+<div class="cloud three">☁️</div>
+
+<div class="main">
+
+    <div class="top-decoration">♡ ✧ ♡ ✧ ♡</div>
+
+    <div class="sticker">🎀 A LITTLE SURPRISE FOR YOU 🎀</div>
+
+    <h1>Happy New Year,<br>My Sweet Girl! 💙</h1>
+
+    <p class="subtitle">
+        A little letter filled with love, just for you ☁️
+    </p>
+
+    <div class="envelope-area" id="scene">
+
+        <div class="envelope">
+
+            <div class="back"></div>
+
+            <div class="paper">
+                <div class="paper-content">
+
+                    <h2>My Dearest Love ♡</h2>
+
+                    <p>Happiest New Year, baby!! 🎆💗</p>
+
+                    <p>
+                    Before anything else, I want you to know
+                    how thankful I am to have you in my life.
+                    You are one of the most beautiful things
+                    that ever happened to me.
+                    </p>
+
+                    <p>
+                    Thank you for making me smile, for
+                    staying, for understanding me, and
+                    for making even the simplest moments
+                    feel special.
+                    </p>
+
+                    <p>
+                    This year, I wish you endless happiness,
+                    success, good health, and all the blessings
+                    you deserve.
+                    </p>
+
+                    <p>
+                    I hope we continue making memories,
+                    laughing at silly things, supporting
+                    each other, and growing together.
+                    </p>
+
+                    <p>
+                    I may not be perfect, but I promise
+                    to keep learning how to love you better.
+                    I hope this year gives us even more
+                    beautiful moments to remember.
+                    </p>
+
+                    <p>
+                    Thank you for being my favorite hello
+                    and my sweetest part of every day.
+                    </p>
+
+                    <p>
+                    May this year be good to you hahaha! 💙
+                    </p>
+
+                    <div class="signature">
+                        Always yours,<br>
+                        Your baby ♡
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="flap"></div>
+            <div class="front"></div>
+            <div class="seal">💗</div>
+
+        </div>
+
+    </div>
+
+    <button class="open-btn" id="openBtn" onclick="openLetter()">
+        Open your letter 💌
+    </button>
+
+    <div class="love-message" id="love">
+        I LOVE YOU TO THE MOON AND BACK! 🌙💙
+    </div>
+
+    <p class="bottom-text">
+        Made with love, just for you ♡
+    </p>
+
+</div>
+
+<script>
+
+// OPEN LETTER
+let opened = false;
+
+function openLetter() {
+    if (opened) return;
+
+    opened = true;
+
+    document.getElementById("scene").classList.add("open");
+    document.getElementById("openBtn").style.display = "none";
+
+    // Wait for the letter to appear
+    setTimeout(() => {
+        document.getElementById("love").style.display = "block";
+    }, 1700);
+
+    // Cute celebration
+    for (let i = 0; i < 25; i++) {
+        createHeart();
+    }
+}
+
+// FLOATING HEARTS
+function createHeart() {
+    const heart = document.createElement("div");
+
+    const items = ["💙", "♡", "✨", "💗", "🎀", "☁️"];
+
+    heart.className = "float";
+    heart.innerHTML = items[Math.floor(Math.random() * items.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 11000);
+}
+
+setInterval(createHeart, 700);
+
+// TWINKLING STARS
+for (let i = 0; i < 20; i++) {
+    let star = document.createElement("div");
+
+    star.className = "sparkle";
+    star.innerHTML = "✦";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.animationDelay = Math.random() * 2 + "s";
+
+    document.body.appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
